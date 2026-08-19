@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f7fb" />
+  <title>לוח שנה ישראלי</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: rgba(255,255,255,.86);
+      --surface-solid: #ffffff;
+      --surface-soft: #f7f9fc;
+      --text: #172033;
+      --muted: #708097;
+      --line: #e5eaf1;
+      --primary: #5f67ff;
+      --primary-2: #7957e8;
+      --primary-soft: #eef0ff;
+      --success: #14a06f;
+      --success-soft: #e9fbf4;
+      --warning: #e68b20;
+      --warning-soft: #fff6e8;
+      --holiday: #d95a67;
+      --holiday-soft: #fff0f2;
+      --weekend: #fafbfe;
+      --shadow: 0 18px 55px rgba(38, 49, 77, .10);
+      --shadow-soft: 0 8px 24px rgba(38, 49, 77, .07);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --ring: 0 0 0 3px rgba(95,103,255,.14);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0e1220;
+      --surface: rgba(23,28,46,.88);
+      --surface-solid: #171c2e;
+      --surface-soft: #1e2439;
+      --text: #f2f5fb;
+      --muted: #9da9bd;
+      --line: #2b334b;
+      --primary: #8b91ff;
+      --primary-2: #a271ff;
+      --primary-soft: #282d50;
+      --success: #52d39f;
+      --success-soft: #163c32;
+      --warning: #ffb458;
+      --warning-soft: #3d2d1a;
+      --holiday: #ff8190;
+      --holiday-soft: #40222c;
+      --weekend: #1b2032;
+      --shadow: 0 22px 65px rgba(0,0,0,.35);
+      --shadow-soft: 0 8px 28px rgba(0,0,0,.25);
+    }
+
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--bg); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      color: var(--text);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 90% 0%, rgba(95,103,255,.14), transparent 30rem),
+        radial-gradient(circle at 5% 90%, rgba(20,160,111,.08), transparent 28rem),
+        var(--bg);
+      transition: background .25s ease, color .25s ease;
+    }
+
+    button, input, select { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+
+    .page {
+      width: min(1440px, 100%);
+      margin-inline: auto;
+      padding: 28px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      box-shadow: 0 10px 24px rgba(95,103,255,.28);
+      flex: 0 0 auto;
+    }
+
+    .brand-mark svg { width: 23px; height: 23px; }
+    .brand-copy { min-width: 0; }
+    .brand-copy h1 {
+      margin: 0;
+      font-size: clamp(1.15rem, 2vw, 1.45rem);
+      line-height: 1.1;
+      letter-spacing: -.02em;
+    }
+    .brand-copy p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: .82rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn, .soft-btn, .primary-btn {
+      border: 0;
+      cursor: pointer;
+      transition: transform .18s ease, background .18s ease, box-shadow .18s ease, color .18s ease;
+    }
+    .icon-btn:active, .soft-btn:active, .primary-btn:active { transform: scale(.97); }
+    .icon-btn:focus-visible, .soft-btn:focus-visible, .primary-btn:focus-visible, .day-card:focus-visible {
+      outline: none;
+      box-shadow: var(--ring);
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(14px);
+    }
+    .icon-btn:hover { background: var(--surface-solid); transform: translateY(-1px); }
+    .icon-btn svg { width: 20px; height: 20px; }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid rgba(229,234,241,.85);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+    [data-theme="dark"] .panel { border-color: rgba(67,77,108,.55); }
+
+    .calendar-panel { padding: 22px; min-width: 0; }
+
+    .calendar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .month-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface-soft);
+      color: var(--text);
+      cursor: pointer;
+      transition: all .18s ease;
+    }
+    .nav-btn:hover { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
+    .nav-btn svg { width: 18px; height: 18px; }
+
+    .month-title-wrap { min-width: 0; }
+    .month-title-wrap h2 {
+      margin: 0;
+      font-size: clamp(1.35rem, 3vw, 1.9rem);
+      letter-spacing: -.035em;
+    }
+    .month-title-wrap p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    .soft-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 12px;
+      color: var(--primary);
+      background: var(--primary-soft);
+      font-weight: 700;
+    }
+    .soft-btn:hover { transform: translateY(-1px); }
+
+    .weekdays,
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      direction: rtl;
+    }
+
+    .weekdays {
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .weekday {
+      text-align: center;
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 800;
+      padding: 8px 4px;
+    }
+    .weekday.weekend-label { color: var(--holiday); }
+
+    .calendar-grid { gap: 8px; }
+
+    .day-card {
+      position: relative;
+      min-width: 0;
+      min-height: 104px;
+      padding: 12px;
+      text-align: right;
+      color: var(--text);
+      background: var(--surface-solid);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease, background .16s ease;
+    }
+    .day-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(95,103,255,.35);
+      box-shadow: 0 10px 24px rgba(38,49,77,.08);
+    }
+    .day-card.outside { opacity: .42; background: var(--surface-soft); }
+    .day-card.weekend:not(.selected):not(.today) { background: var(--weekend); }
+    .day-card.selected {
+      border-color: var(--primary);
+      box-shadow: var(--ring);
+      background: linear-gradient(180deg, var(--primary-soft), var(--surface-solid));
+    }
+    .day-card.today {
+      border-color: transparent;
+      background: linear-gradient(145deg, var(--primary), var(--primary-2));
+      color: #fff;
+      box-shadow: 0 12px 28px rgba(95,103,255,.25);
+    }
+    .day-card.today .heb-day,
+    .day-card.today .holiday-text { color: rgba(255,255,255,.82); }
+    .day-card.today .event-dot { background: #fff; box-shadow: 0 0 0 4px rgba(255,255,255,.16); }
+
+    .date-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .date-num {
+      font-size: 1rem;
+      font-weight: 850;
+      line-height: 1;
+    }
+    .heb-day {
+      color: var(--muted);
+      font-size: .69rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .holiday-text {
+      display: -webkit-box;
+      margin-top: 12px;
+      color: var(--holiday);
+      font-size: .70rem;
+      font-weight: 800;
+      line-height: 1.35;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .event-dot {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--holiday);
+    }
+
+    .sidebar {
+      display: grid;
+      grid-template-rows: auto auto minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    .info-card {
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid rgba(229,234,241,.85);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(18px);
+      min-width: 0;
+    }
+    [data-theme="dark"] .info-card { border-color: rgba(67,77,108,.55); }
+
+    .selected-card {
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+      background: linear-gradient(145deg, #5962f2, #7b52db);
+      border: 0;
+      box-shadow: 0 18px 40px rgba(95,103,255,.25);
+    }
+    .selected-card::after {
+      content: "";
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      left: -60px;
+      bottom: -90px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.09);
+    }
+    .eyebrow {
+      margin: 0 0 12px;
+      font-size: .72rem;
+      font-weight: 850;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      opacity: .72;
+    }
+    .selected-date-big {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+    }
+    .selected-date-big strong {
+      font-size: 3.1rem;
+      line-height: .9;
+      letter-spacing: -.06em;
+    }
+    .selected-date-big span {
+      font-size: 1rem;
+      font-weight: 750;
+      padding-bottom: 4px;
+    }
+    .selected-hebrew {
+      margin: 13px 0 0;
+      font-size: .9rem;
+      color: rgba(255,255,255,.78);
+    }
+    .selected-event {
+      display: none;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.12);
+      font-size: .78rem;
+      font-weight: 750;
+      line-height: 1.45;
+    }
+    .selected-event.show { display: flex; }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .card-head h3 {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0;
+      font-size: .98rem;
+    }
+    .card-head h3 svg { width: 18px; height: 18px; color: var(--primary); }
+    .meta {
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 700;
+    }
+
+    .shabbat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .mini-stat {
+      padding: 12px;
+      border-radius: 13px;
+      background: var(--surface-soft);
+      min-width: 0;
+    }
+    .mini-stat span {
+      display: block;
+      color: var(--muted);
+      font-size: .68rem;
+      font-weight: 750;
+      margin-bottom: 5px;
+    }
+    .mini-stat strong {
+      display: block;
+      font-size: .88rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .parasha {
+      margin: 10px 0 0;
+      padding: 11px 12px;
+      border-radius: 13px;
+      background: var(--success-soft);
+      color: var(--success);
+      font-size: .76rem;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+    .status-line {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: .68rem;
+      line-height: 1.4;
+    }
+
+    .events-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      max-height: 340px;
+      overflow: auto;
+      padding-left: 2px;
+      scrollbar-width: thin;
+    }
+    .event-row {
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr);
+      gap: 11px;
+      align-items: center;
+      padding: 10px;
+      border-radius: 13px;
+      background: var(--surface-soft);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: border-color .15s ease, transform .15s ease;
+    }
+    .event-row:hover { border-color: rgba(95,103,255,.25); transform: translateX(-1px); }
+    .event-date {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: var(--holiday-soft);
+      color: var(--holiday);
+      font-weight: 900;
+    }
+    .event-copy { min-width: 0; }
+    .event-copy strong {
+      display: block;
+      font-size: .77rem;
+      line-height: 1.35;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .event-copy span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: .66rem;
+    }
+
+    .empty-state {
+      display: grid;
+      place-items: center;
+      min-height: 130px;
+      padding: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: .78rem;
+      line-height: 1.55;
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+      padding: 0 4px;
+      color: var(--muted);
+      font-size: .72rem;
+    }
+    .footer strong { color: var(--text); }
+
+    .loading-shimmer {
+      position: relative;
+      overflow: hidden;
+      color: transparent !important;
+      background: var(--surface-soft);
+      border-radius: 6px;
+    }
+    .loading-shimmer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(100%);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.34), transparent);
+      animation: shimmer 1.2s infinite;
+    }
+    @keyframes shimmer { to { transform: translateX(-100%); } }
+
+    .toast {
+      position: fixed;
+      right: 50%;
+      bottom: 24px;
+      transform: translate(50%, 14px);
+      z-index: 50;
+      max-width: min(92vw, 420px);
+      padding: 11px 15px;
+      border-radius: 13px;
+      background: #182033;
+      color: #fff;
+      box-shadow: 0 16px 38px rgba(0,0,0,.25);
+      font-size: .76rem;
+      font-weight: 750;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .toast.show { opacity: 1; transform: translate(50%, 0); }
+
+    @media (max-width: 1050px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; }
+      .sidebar .events-card { grid-column: 1 / -1; }
+      .events-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); max-height: none; }
+    }
+
+    @media (max-width: 720px) {
+      .page { padding: 16px; }
+      .topbar { margin-bottom: 15px; }
+      .brand-copy p { display: none; }
+      .calendar-panel { padding: 14px; border-radius: 22px; }
+      .calendar-head { margin-bottom: 12px; }
+      .month-title-wrap h2 { font-size: 1.25rem; }
+      .month-title-wrap p { display: none; }
+      .soft-btn { padding: 0 11px; font-size: .76rem; }
+      .weekday { font-size: .67rem; padding: 5px 2px; }
+      .weekdays, .calendar-grid { gap: 4px; }
+      .day-card {
+        min-height: 72px;
+        padding: 8px;
+        border-radius: 12px;
+      }
+      .date-num { font-size: .9rem; }
+      .heb-day { font-size: .58rem; }
+      .holiday-text {
+        margin-top: 8px;
+        font-size: .58rem;
+        -webkit-line-clamp: 2;
+      }
+      .event-dot { left: 7px; bottom: 7px; width: 5px; height: 5px; }
+      .sidebar { grid-template-columns: 1fr; }
+      .sidebar .events-card { grid-column: auto; }
+      .events-list { grid-template-columns: 1fr; }
+      .footer { flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width: 430px) {
+      .page { padding: 10px; }
+      .brand-mark { width: 42px; height: 42px; border-radius: 14px; }
+      .top-actions { gap: 7px; }
+      .icon-btn { width: 42px; height: 42px; }
+      .calendar-head { align-items: flex-start; }
+      .month-nav { gap: 5px; }
+      .nav-btn { width: 36px; height: 36px; }
+      .soft-btn { min-height: 36px; }
+      .day-card { min-height: 61px; padding: 7px; }
+      .heb-day { display: none; }
+      .holiday-text { font-size: .54rem; margin-top: 7px; }
+      .calendar-grid { gap: 3px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M7 3v3M17 3v3M4.5 9h15M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="m9 14 2 2 4-4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="brand-copy">
+          <h1>לוח שנה ישראלי</h1>
+          <p>תאריכים, חגים, שבת והלוח העברי — במקום אחד</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="החלפת ערכת נושא" title="ערכת נושא">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 1 0 9 9c0-.7-.08-1.38-.23-2.02A7 7 0 0 1 14.02 3.23 9.07 9.07 0 0 0 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="app-shell">
+      <section class="panel calendar-panel" aria-label="לוח שנה">
+        <div class="calendar-head">
+          <div class="month-title-wrap">
+            <h2 id="monthTitle">—</h2>
+            <p id="monthSubtitle">—</p>
+          </div>
+
+          <div class="month-nav" aria-label="ניווט בין חודשים">
+            <button class="nav-btn" id="nextMonth" type="button" aria-label="החודש הבא" title="החודש הבא">
+              <svg viewBox="0 0 24 24" fill="none"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="soft-btn" id="todayBtn" type="button">היום</button>
+            <button class="nav-btn" id="prevMonth" type="button" aria-label="החודש הקודם" title="החודש הקודם">
+              <svg viewBox="0 0 24 24" fill="none"><path d="m15 6-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="weekdays" id="weekdays"></div>
+        <div class="calendar-grid" id="calendarGrid" role="grid" aria-label="ימי החודש"></div>
+      </section>
+
+      <aside class="sidebar">
+        <section class="info-card selected-card" aria-live="polite">
+          <p class="eyebrow">התאריך שנבחר</p>
+          <div class="selected-date-big">
+            <strong id="selectedDay">—</strong>
+            <span id="selectedMonthYear">—</span>
+          </div>
+          <p class="selected-hebrew" id="selectedHebrew">—</p>
+          <div class="selected-event" id="selectedEvent">
+            <span aria-hidden="true">●</span>
+            <span id="selectedEventText"></span>
+          </div>
+        </section>
+
+        <section class="info-card">
+          <div class="card-head">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.8a8.9 8.9 0 0 0-2.5 17.44A7.2 7.2 0 0 1 14.24 7a8.86 8.86 0 0 1 6.96 2.76A8.9 8.9 0 0 0 12 2.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              שבת הקרובה
+            </h3>
+            <span class="meta">באר שבע</span>
+          </div>
+          <div class="shabbat-grid">
+            <div class="mini-stat">
+              <span>הדלקת נרות</span>
+              <strong id="candles" class="loading-shimmer">00:00</strong>
+            </div>
+            <div class="mini-stat">
+              <span>צאת שבת</span>
+              <strong id="havdalah" class="loading-shimmer">00:00</strong>
+            </div>
+          </div>
+          <p class="parasha" id="parasha">טוען את פרשת השבוע…</p>
+          <p class="status-line" id="shabbatStatus">הזמנים נטענים מ-Hebcal</p>
+        </section>
+
+        <section class="info-card events-card">
+          <div class="card-head">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none"><path d="M8 3v3M16 3v3M5 9h14M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8 13h3M8 16h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              מועדים בחודש
+            </h3>
+            <span class="meta" id="eventCount">0 מועדים</span>
+          </div>
+          <div class="events-list" id="eventsList"></div>
+        </section>
+      </aside>
+    </section>
+
+    <footer class="footer">
+      <span>נתוני חגים ושבת: <strong>Hebcal</strong></span>
+      <span>Made with ♥ by <strong>Boris Bolmat</strong></span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const $ = (id) => document.getElementById(id);
+      const monthTitle = $('monthTitle');
+      const monthSubtitle = $('monthSubtitle');
+      const calendarGrid = $('calendarGrid');
+      const weekdaysEl = $('weekdays');
+      const selectedDayEl = $('selectedDay');
+      const selectedMonthYearEl = $('selectedMonthYear');
+      const selectedHebrewEl = $('selectedHebrew');
+      const selectedEvent = $('selectedEvent');
+      const selectedEventText = $('selectedEventText');
+      const eventsList = $('eventsList');
+      const eventCount = $('eventCount');
+      const themeBtn = $('themeBtn');
+      const themeIcon = $('themeIcon');
+      const toast = $('toast');
+
+      const monthNames = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+      const monthNamesEn = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      const weekNames = ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+      const weekShort = ['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+
+      const now = startOfDay(new Date());
+      let viewDate = new Date(now.getFullYear(), now.getMonth(), 1);
+      let selectedDate = new Date(now);
+      let eventMap = new Map();
+      let loadedYears = new Set();
+      let requestToken = 0;
+
+      function startOfDay(date) {
+        return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+      }
+
+      function sameDay(a, b) {
+        return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+      }
+
+      function isoKey(date) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const d = String(date.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function parseIsoDate(value) {
+        const match = String(value).match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (!match) return null;
+        return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+      }
+
+      function formatHebrewDate(date, long = true) {
+        try {
+          return new Intl.DateTimeFormat('he-IL-u-ca-hebrew', long
+            ? { day: 'numeric', month: 'long', year: 'numeric' }
+            : { day: 'numeric', month: 'short' }
+          ).format(date);
+        } catch {
+          return '';
+        }
+      }
+
+      function formatGregorian(date) {
+        return `${date.getDate()} ${monthNames[date.getMonth()]} ${date.getFullYear()}`;
+      }
+
+      function formatTimeFromItem(item) {
+        if (!item) return '—';
+        const title = item.title || '';
+        const match = title.match(/(\d{1,2}:\d{2})/);
+        if (match) return match[1];
+        if (item.date && /T\d{2}:\d{2}/.test(item.date)) return item.date.match(/T(\d{2}:\d{2})/)[1];
+        return title || '—';
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(showToast.timer);
+        showToast.timer = setTimeout(() => toast.classList.remove('show'), 2800);
+      }
+
+      function buildWeekdays() {
+        weekdaysEl.innerHTML = '';
+        weekShort.forEach((name, index) => {
+          const el = document.createElement('div');
+          el.className = 'weekday' + (index === 5 || index === 6 ? ' weekend-label' : '');
+          el.textContent = name;
+          el.title = weekNames[index];
+          weekdaysEl.appendChild(el);
+        });
+      }
+
+      function eventForDate(date) {
+        return eventMap.get(isoKey(date)) || [];
+      }
+
+      function cleanEventTitle(title) {
+        return String(title || '')
+          .replace(/^ערב\s+/, 'ערב ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function renderCalendar() {
+        const year = viewDate.getFullYear();
+        const month = viewDate.getMonth();
+        const firstDayIndex = new Date(year, month, 1).getDay();
+        const firstCell = new Date(year, month, 1 - firstDayIndex);
+
+        monthTitle.textContent = `${monthNames[month]} ${year}`;
+        monthSubtitle.textContent = `${monthNamesEn[month]} ${year} · ${formatHebrewDate(new Date(year, month, 15))}`;
+        calendarGrid.innerHTML = '';
+
+        for (let i = 0; i < 42; i++) {
+          const cellDate = new Date(firstCell.getFullYear(), firstCell.getMonth(), firstCell.getDate() + i);
+          const isCurrent = cellDate.getMonth() === month;
+          const isToday = sameDay(cellDate, now);
+          const isSelected = sameDay(cellDate, selectedDate);
+          const isWeekend = cellDate.getDay() === 5 || cellDate.getDay() === 6;
+          const events = eventForDate(cellDate);
+
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'day-card';
+          if (!isCurrent) button.classList.add('outside');
+          if (isWeekend) button.classList.add('weekend');
+          if (isToday) button.classList.add('today');
+          else if (isSelected) button.classList.add('selected');
+          button.setAttribute('role', 'gridcell');
+          button.setAttribute('aria-label', `${formatGregorian(cellDate)}${events.length ? ', ' + events.map(e => e.title).join(', ') : ''}`);
+          button.dataset.date = isoKey(cellDate);
+
+          const dateLine = document.createElement('div');
+          dateLine.className = 'date-line';
+
+          const num = document.createElement('span');
+          num.className = 'date-num';
+          num.textContent = cellDate.getDate();
+
+          const heb = document.createElement('span');
+          heb.className = 'heb-day';
+          heb.textContent = formatHebrewDate(cellDate, false);
+
+          dateLine.append(num, heb);
+          button.appendChild(dateLine);
+
+          if (events.length) {
+            const title = document.createElement('span');
+            title.className = 'holiday-text';
+            title.textContent = cleanEventTitle(events[0].title);
+            button.appendChild(title);
+
+            const dot = document.createElement('span');
+            dot.className = 'event-dot';
+            dot.setAttribute('aria-hidden', 'true');
+            button.appendChild(dot);
+          }
+
+          button.addEventListener('click', () => selectDate(cellDate, true));
+          calendarGrid.appendChild(button);
+        }
+
+        renderEventsList();
+      }
+
+      function selectDate(date, moveMonth = false) {
+        selectedDate = startOfDay(date);
+        if (moveMonth && (selectedDate.getMonth() !== viewDate.getMonth() || selectedDate.getFullYear() !== viewDate.getFullYear())) {
+          viewDate = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1);
+          ensureDataForView();
+          return;
+        }
+        renderCalendar();
+        renderSelectedDate();
+      }
+
+      function renderSelectedDate() {
+        const events = eventForDate(selectedDate);
+        selectedDayEl.textContent = selectedDate.getDate();
+        selectedMonthYearEl.textContent = `${monthNames[selectedDate.getMonth()]} ${selectedDate.getFullYear()}`;
+        selectedHebrewEl.textContent = `${weekNames[selectedDate.getDay()]}, ${formatHebrewDate(selectedDate)}`;
+
+        if (events.length) {
+          selectedEventText.textContent = events.map(e => cleanEventTitle(e.title)).join(' · ');
+          selectedEvent.classList.add('show');
+        } else {
+          selectedEvent.classList.remove('show');
+          selectedEventText.textContent = '';
+        }
+      }
+
+      function renderEventsList() {
+        const year = viewDate.getFullYear();
+        const month = viewDate.getMonth();
+        const items = [];
+
+        for (const [dateKey, events] of eventMap.entries()) {
+          const date = parseIsoDate(dateKey);
+          if (!date || date.getFullYear() !== year || date.getMonth() !== month) continue;
+          events.forEach(event => items.push({ date, event }));
+        }
+        items.sort((a, b) => a.date - b.date);
+
+        eventCount.textContent = `${items.length} ${items.length === 1 ? 'מועד' : 'מועדים'}`;
+        eventsList.innerHTML = '';
+
+        if (!items.length) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.innerHTML = '<div>לא נמצאו מועדים בחודש הזה.<br>אם אין חיבור לרשת, נתוני Hebcal יופיעו לאחר החיבור.</div>';
+          eventsList.appendChild(empty);
+          return;
+        }
+
+        items.slice(0, 14).forEach(({ date, event }) => {
+          const row = document.createElement('button');
+          row.type = 'button';
+          row.className = 'event-row';
+          row.innerHTML = `
+            <span class="event-date">${date.getDate()}</span>
+            <span class="event-copy">
+              <strong>${escapeHtml(cleanEventTitle(event.title))}</strong>
+              <span>${weekNames[date.getDay()]}, ${formatHebrewDate(date, false)}</span>
+            </span>`;
+          row.addEventListener('click', () => selectDate(date, false));
+          eventsList.appendChild(row);
+        });
+      }
+
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#039;','"':'&quot;'}[c]));
+      }
+
+      function cacheKey(year) { return `israel-calendar-events-${year}-v2`; }
+
+      async function fetchEventsForYear(year) {
+        if (loadedYears.has(year)) return;
+
+        const cached = localStorage.getItem(cacheKey(year));
+        if (cached) {
+          try {
+            const parsed = JSON.parse(cached);
+            mergeEvents(parsed);
+            loadedYears.add(year);
+            return;
+          } catch { localStorage.removeItem(cacheKey(year)); }
+        }
+
+        const url = `https://www.hebcal.com/hebcal?v=1&cfg=json&year=${year}&maj=on&min=on&mod=on&nx=on&mf=on&ss=on&lg=he&geo=none`;
+        const response = await fetch(url, { headers: { 'Accept': 'application/json' } });
+        if (!response.ok) throw new Error(`Hebcal returned ${response.status}`);
+        const data = await response.json();
+
+        const allowed = new Set(['holiday','fast','roshchodesh','modern','mevarchim','specialshabbat']);
+        const clean = (data.items || [])
+          .filter(item => allowed.has(item.category) || item.subcat === 'major' || item.subcat === 'minor')
+          .map(item => ({
+            date: String(item.date).slice(0, 10),
+            title: item.title || item.hebrew || 'מועד',
+            category: item.category || 'holiday'
+          }));
+
+        mergeEvents(clean);
+        loadedYears.add(year);
+        try { localStorage.setItem(cacheKey(year), JSON.stringify(clean)); } catch {}
+      }
+
+      function mergeEvents(items) {
+        items.forEach(item => {
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(item.date)) return;
+          const list = eventMap.get(item.date) || [];
+          if (!list.some(x => x.title === item.title)) list.push(item);
+          eventMap.set(item.date, list);
+        });
+      }
+
+      async function ensureDataForView() {
+        const token = ++requestToken;
+        const year = viewDate.getFullYear();
+        const years = [...new Set([year, new Date(year, viewDate.getMonth() - 1, 1).getFullYear(), new Date(year, viewDate.getMonth() + 1, 1).getFullYear()])];
+
+        try {
+          await Promise.all(years.map(fetchEventsForYear));
+        } catch (error) {
+          console.warn('Hebcal holidays unavailable:', error);
+          showToast('לא ניתן לטעון כרגע את נתוני החגים. הלוח עצמו ממשיך לעבוד.');
+        }
+
+        if (token !== requestToken) return;
+        renderCalendar();
+        renderSelectedDate();
+      }
+
+      async function fetchShabbat() {
+        const candles = $('candles');
+        const havdalah = $('havdalah');
+        const parasha = $('parasha');
+        const status = $('shabbatStatus');
+        const cacheName = 'israel-calendar-shabbat-beersheva-v2';
+
+        function render(data, cached = false) {
+          const items = data.items || [];
+          const candleItem = items.find(x => x.category === 'candles');
+          const havdalahItem = items.find(x => x.category === 'havdalah');
+          const parashaItem = items.find(x => x.category === 'parashat');
+
+          candles.classList.remove('loading-shimmer');
+          havdalah.classList.remove('loading-shimmer');
+          candles.textContent = formatTimeFromItem(candleItem);
+          havdalah.textContent = formatTimeFromItem(havdalahItem);
+          parasha.textContent = parashaItem ? cleanEventTitle(parashaItem.title) : 'פרשת השבוע לא התקבלה';
+          status.textContent = cached ? 'מוצגים נתונים שנשמרו במכשיר' : 'הזמנים לפי Hebcal · באר שבע';
+        }
+
+        const cached = localStorage.getItem(cacheName);
+        if (cached) {
+          try { render(JSON.parse(cached), true); } catch { localStorage.removeItem(cacheName); }
+        }
+
+        try {
+          const url = 'https://www.hebcal.com/shabbat?cfg=json&geonameid=295530&lg=he&M=on';
+          const response = await fetch(url, { headers: { 'Accept': 'application/json' } });
+          if (!response.ok) throw new Error(`Shabbat API returned ${response.status}`);
+          const data = await response.json();
+          try { localStorage.setItem(cacheName, JSON.stringify(data)); } catch {}
+          render(data, false);
+        } catch (error) {
+          console.warn('Shabbat data unavailable:', error);
+          candles.classList.remove('loading-shimmer');
+          havdalah.classList.remove('loading-shimmer');
+          if (!cached) {
+            candles.textContent = '—';
+            havdalah.textContent = '—';
+            parasha.textContent = 'לא ניתן לטעון כרגע את זמני השבת';
+            status.textContent = 'בדוק חיבור לאינטרנט ונסה שוב';
+          }
+        }
+      }
+
+      function setViewMonth(offset) {
+        viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() + offset, 1);
+        selectedDate = new Date(viewDate.getFullYear(), viewDate.getMonth(), 1);
+        ensureDataForView();
+      }
+
+      function goToday() {
+        viewDate = new Date(now.getFullYear(), now.getMonth(), 1);
+        selectedDate = new Date(now);
+        ensureDataForView();
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'dark' ? '#0e1220' : '#f5f7fb');
+        themeIcon.innerHTML = theme === 'dark'
+          ? '<circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
+          : '<path d="M12 3a9 9 0 1 0 9 9c0-.7-.08-1.38-.23-2.02A7 7 0 0 1 14.02 3.23 9.07 9.07 0 0 0 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>';
+        try { localStorage.setItem('israel-calendar-theme', theme); } catch {}
+      }
+
+      $('prevMonth').addEventListener('click', () => setViewMonth(-1));
+      $('nextMonth').addEventListener('click', () => setViewMonth(1));
+      $('todayBtn').addEventListener('click', goToday);
+      themeBtn.addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowRight') setViewMonth(1);
+        if (event.key === 'ArrowLeft') setViewMonth(-1);
+        if (event.key.toLowerCase() === 't') goToday();
+      });
+
+      const savedTheme = (() => {
+        try { return localStorage.getItem('israel-calendar-theme'); } catch { return null; }
+      })();
+      applyTheme(savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+      buildWeekdays();
+      renderCalendar();
+      renderSelectedDate();
+      ensureDataForView();
+      fetchShabbat();
+    })();
+  </script>
+</body>
+</html>
